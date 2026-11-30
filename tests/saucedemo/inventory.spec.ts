@@ -1,5 +1,5 @@
 import { test, expect } from './fixtures';
-import { users } from '../data/users';
+import { users } from '../../data/saucedemo';
 
 test.beforeEach(async ({ loginPage }) => {
   await loginPage.open();

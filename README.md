@@ -1,29 +1,55 @@
-# saucedemo-playwright
+# Playwright E2E + API test suite
 
-End-to-end test suite for [saucedemo.com](https://www.saucedemo.com), written in **Playwright + TypeScript** using the **Page Object Model**.
+End-to-end and API tests written in **Playwright + TypeScript** with the **Page Object Model**, against two public demo applications:
+
+- [saucedemo.com](https://www.saucedemo.com) — UI-only shop
+- [practicesoftwaretesting.com](https://practicesoftwaretesting.com) (Toolshop) — shop with a public REST API ([api.practicesoftwaretesting.com](https://api.practicesoftwaretesting.com))
 
 ![Playwright Tests](https://github.com/dejpav87/saucedemo-playwright/actions/workflows/playwright.yml/badge.svg)
 
 ## Coverage
 
+### Sauce Demo (Chromium + Firefox)
+
 | Area | Scenarios |
 |---|---|
 | Login | valid login, locked-out user, wrong password, empty username/password (data-driven), logout + protected route |
 | Inventory | product count, add/remove updates cart badge, sort by price and name |
-| Network mocking | product images blocked with `page.route` — page stays usable |
+| Network | product images blocked with `page.route` — page stays usable |
 | Checkout | full purchase with total check, required-field validation (data-driven) |
-| API | home page and JS bundle are served (`request` fixture) |
+| Smoke | home page and JS bundle are served |
 
-Runs on **Chromium** and **Firefox**.
+### Toolshop API
+
+| Area | Scenarios |
+|---|---|
+| Products | pagination metadata and schema, out-of-range page, sort by price, search, filter by category, get by id, 404 |
+| Users | register → login → `/users/me`, password never returned, duplicate email (409), required fields (422), wrong password (401), missing token (401) |
+| Cart | create cart, add / read / remove item, business rule: only one Thor Hammer per cart (400) |
+
+### Toolshop UI (Chromium)
+
+| Area | Scenarios |
+|---|---|
+| Auth | user created via API logs in through the UI, wrong password error, session injected from an API token (no login form) |
+| Catalog | UI search results equal API search results, empty search message, sort by price, **UI rendering a mocked API response** |
+| Product | product page matches API data, add to cart updates the counter |
+
+Every Toolshop test that needs an account registers a fresh user through the API (`user` fixture), so tests are independent and can run in parallel.
 
 ## Structure
 
 ```
-data/        test data (users, customer)
-pages/       page objects
-tests/       specs + custom fixtures that inject page objects
-.github/     GitHub Actions workflow
+data/                 test data and user factory
+pages/saucedemo/      Sauce Demo page objects
+pages/toolshop/       Toolshop page objects
+tests/saucedemo/      Sauce Demo specs + page fixtures
+tests/toolshop/api/   Toolshop API specs
+tests/toolshop/ui/    Toolshop UI specs + page fixtures
+.github/workflows/    GitHub Actions
 ```
+
+Playwright projects: `saucedemo-chromium`, `saucedemo-firefox`, `toolshop-api`, `toolshop-ui`.
 
 ## Run locally
 
@@ -31,9 +57,10 @@ tests/       specs + custom fixtures that inject page objects
 npm ci
 npx playwright install chromium firefox
 npm test
+npx playwright test --project=toolshop-api
 npm run report
 ```
 
 ## CI
 
-Every push and pull request to `main` runs the suite in GitHub Actions. The HTML report is uploaded as a build artifact.
+Every push and pull request to `main` runs the whole suite in GitHub Actions. The HTML report is uploaded as a build artifact.

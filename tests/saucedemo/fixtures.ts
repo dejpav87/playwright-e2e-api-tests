@@ -1,7 +1,7 @@
 import { test as base } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
-import { CheckoutPage } from '../pages/CheckoutPage';
+import { LoginPage } from '../../pages/saucedemo/LoginPage';
+import { InventoryPage } from '../../pages/saucedemo/InventoryPage';
+import { CheckoutPage } from '../../pages/saucedemo/CheckoutPage';
 
 type Pages = {
   loginPage: LoginPage;

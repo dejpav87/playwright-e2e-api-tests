@@ -1,5 +1,5 @@
 import { Locator, Page } from '@playwright/test';
-import { password } from '../data/users';
+import { password } from '../../data/saucedemo';
 
 export class LoginPage {
   readonly username: Locator;
