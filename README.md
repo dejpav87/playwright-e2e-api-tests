@@ -37,6 +37,8 @@ End-to-end and API tests written in **Playwright + TypeScript** with the **Page 
 
 Every Toolshop test that needs an account registers a fresh user through the API (`user` fixture), so tests are independent and can run in parallel.
 
+Toolshop sits behind Cloudflare and sometimes shows a bot check to CI runners. The suite does not try to get past it: when the check appears, the affected test is reported as skipped with that reason.
+
 ## Structure
 
 ```
