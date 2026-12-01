@@ -1,9 +1,9 @@
-﻿# Playwright E2E + API test suite
+# Playwright E2E + API test suite
 
 End-to-end and API tests written in **Playwright + TypeScript** with the **Page Object Model**, against two public demo applications:
 
-- [saucedemo.com](https://www.saucedemo.com) â€” UI-only shop
-- [practicesoftwaretesting.com](https://practicesoftwaretesting.com) (Toolshop) â€” shop with a public REST API ([api.practicesoftwaretesting.com](https://api.practicesoftwaretesting.com))
+- [saucedemo.com](https://www.saucedemo.com) — UI-only shop
+- [practicesoftwaretesting.com](https://practicesoftwaretesting.com) (Toolshop) — shop with a public REST API ([api.practicesoftwaretesting.com](https://api.practicesoftwaretesting.com))
 
 ![Playwright Tests](https://github.com/dejpav87/playwright-e2e-api-tests/actions/workflows/playwright.yml/badge.svg)
 
@@ -15,7 +15,7 @@ End-to-end and API tests written in **Playwright + TypeScript** with the **Page 
 |---|---|
 | Login | valid login, locked-out user, wrong password, empty username/password (data-driven), logout + protected route |
 | Inventory | product count, add/remove updates cart badge, sort by price and name |
-| Network | product images blocked with `page.route` â€” page stays usable |
+| Network | product images blocked with `page.route` — page stays usable |
 | Checkout | full purchase with total check, required-field validation (data-driven) |
 | Smoke | home page and JS bundle are served |
 
@@ -24,7 +24,7 @@ End-to-end and API tests written in **Playwright + TypeScript** with the **Page 
 | Area | Scenarios |
 |---|---|
 | Products | pagination metadata and schema, out-of-range page, sort by price, search, filter by category, get by id, 404 |
-| Users | register â†’ login â†’ `/users/me`, password never returned, duplicate email (409), required fields (422), wrong password (401), missing token (401) |
+| Users | register → login → `/users/me`, password never returned, duplicate email (409), required fields (422), wrong password (401), missing token (401) |
 | Cart | create cart, add / read / remove item, business rule: only one Thor Hammer per cart (400) |
 
 ### Toolshop UI (Chromium)
