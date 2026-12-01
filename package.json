@@ -1,7 +1,7 @@
 {
-  "name": "saucedemo-playwright",
+  "name": "playwright-e2e-api-tests",
   "version": "1.0.0",
-  "description": "Playwright + TypeScript E2E tests for saucedemo.com",
+  "description": "Playwright + TypeScript E2E and API tests for saucedemo.com and practicesoftwaretesting.com",
   "scripts": {
     "test": "playwright test",
     "typecheck": "tsc",
